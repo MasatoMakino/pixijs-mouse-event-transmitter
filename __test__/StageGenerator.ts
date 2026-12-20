@@ -13,6 +13,8 @@ export const generateStage = async () => {
     width: W,
     height: H,
     backgroundColor: 0x666666,
+    // The tests decide when the first render occurs.
+    autoStart: false,
   });
 
   document.body.appendChild(app.canvas as HTMLCanvasElement);

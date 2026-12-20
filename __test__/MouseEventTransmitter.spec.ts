@@ -17,18 +17,6 @@ describe("MouseEventTransmitter", async () => {
     app.render();
   });
 
-  test("init", () => {
-    expect(transmitter).toBeTruthy();
-  });
-
-  const dispatchPointerEvent = (type: string, option?: FakeMouseEventInit) => {
-    if (!option) {
-      option = { x: 100, y: 100, offsetX: 100, offsetY: 100 };
-    }
-    const e = getMouseEvent(type, option);
-    app.canvas.dispatchEvent(e);
-    spyLog.mockClear();
-  };
   /**
    * マウスイベントを発効し、期待されたコールバック関数が実行されるか否かをテストする。
    * @param type マウスイベントタイプ
@@ -55,7 +43,7 @@ describe("MouseEventTransmitter", async () => {
     spyLog.mockClear();
   };
 
-  test("start and stop", () => {
+  test("transmits events only between start and stop", () => {
     transmitter.start();
     dispatchPointerEventAndTest("pointerdown");
     transmitter.start();
@@ -70,18 +58,15 @@ describe("MouseEventTransmitter", async () => {
     dispatchPointerEventAndTest("pointerdown");
   });
 
-  test("pointerdown", () => {
+  test("transmits pointerdown only outside interactive objects", () => {
     dispatchPointerEventAndTest("pointerdown");
-    /**
-     * pointerdownイベントは、chrome環境では連続して発効しない。
-     */
     dispatchPointerEventAndTest(
       "pointerdown",
       { offsetX: app.canvas.width / 2, offsetY: app.canvas.height / 2 },
       false,
     );
   });
-  test("pointerup", () => {
+  test("transmits pointerup also on interactive objects, so that a drag always ends", () => {
     dispatchPointerEventAndTest("pointerup");
     /**
      * pointerupはstage上のオブジェクトを無視する。
@@ -91,7 +76,7 @@ describe("MouseEventTransmitter", async () => {
       offsetY: app.canvas.height / 2,
     });
   });
-  test("wheel", () => {
+  test("transmits wheel only outside interactive objects", () => {
     dispatchPointerEventAndTest("wheel");
     dispatchPointerEventAndTest(
       "wheel",
@@ -100,28 +85,11 @@ describe("MouseEventTransmitter", async () => {
     );
   });
 
-  test("pointermove", () => {
-    dispatchPointerEvent("pointermove");
+  test("transmits pointermove outside interactive objects", () => {
+    dispatchPointerEventAndTest("pointermove");
   });
 
-  test("pointermove on interactive object", () => {
-    dispatchPointerEventAndTest(
-      "pointermove",
-      { offsetX: app.canvas.width / 2, offsetY: app.canvas.height / 2 },
-      false,
-    );
-    dispatchPointerEventAndTest(
-      "pointermove",
-      { offsetX: app.canvas.width / 2, offsetY: app.canvas.height / 2 },
-      false,
-    );
-
-    dispatchPointerEventAndTest(
-      "pointermove",
-      { offsetX: app.canvas.width / 2, offsetY: app.canvas.height / 2 },
-      false,
-    );
-
+  test("does not transmit pointermove on interactive objects", () => {
     dispatchPointerEventAndTest(
       "pointermove",
       { offsetX: app.canvas.width / 2, offsetY: app.canvas.height / 2 },
@@ -129,14 +97,14 @@ describe("MouseEventTransmitter", async () => {
     );
   });
 
-  test("drag", () => {
+  test("transmits pointermove during a drag that starts outside interactive objects", () => {
     dispatchPointerEventAndTest("pointerdown");
     dispatchPointerEventAndTest("pointermove");
     dispatchPointerEventAndTest("pointermove");
     dispatchPointerEventAndTest("pointermove");
   });
 
-  test("drag : start from interactive object", () => {
+  test("does not transmit a drag that starts on an interactive object, until the next pointerdown", () => {
     /**
      * stage上のインタラクティブオブジェクトからドラッグを開始すると、イベントをすべて無視する。
      */

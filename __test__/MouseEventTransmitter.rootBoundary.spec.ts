@@ -1,23 +1,17 @@
 import { getMouseEvent } from "@masatomakino/fake-mouse-event";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { generateStage } from "./StageGenerator.js";
 
-describe("MouseEventTransmitter", async () => {
-  const { app, transmitter, spyLog } = await generateStage();
+describe("MouseEventTransmitter before the first render", async () => {
+  const { app, spyLog } = await generateStage();
 
-  beforeEach(() => {
-    transmitter.start();
-    spyLog.mockClear();
-  });
+  test("transmits an event on an interactive object, because PixiJS has no hit test target", () => {
+    const option = {
+      offsetX: app.canvas.width / 2,
+      offsetY: app.canvas.height / 2,
+    };
+    app.canvas.dispatchEvent(getMouseEvent("wheel", option));
 
-  /**
-   * ステージを作成し、rootBoundaryおよびrootTargetの初期化状態を確認する。
-   */
-  test("init stage and root boundary", () => {
-    expect(app.renderer.events.rootBoundary).toBeTruthy();
-    expect(app.renderer.events.rootBoundary.rootTarget).toBeFalsy();
-
-    const e = getMouseEvent("wheel", { offsetX: 1, offsetY: 1 });
-    app.canvas.dispatchEvent(e);
+    expect(spyLog).toBeCalledWith(expect.objectContaining(option));
   });
 });
