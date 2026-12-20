@@ -117,3 +117,6 @@ AGENTS.override.md
 .aider.chat.history.md
 .aider.input.history
 .aider.llm.history
+
+# Worktrees of Claude Code
+.claude/worktrees/

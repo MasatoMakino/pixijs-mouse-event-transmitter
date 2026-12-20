@@ -29,12 +29,9 @@
     "@biomejs/biome": "2.4.6",
     "@masatomakino/fake-mouse-event": "^0.2.0",
     "@masatomakino/gulptask-demo-page": "^0.10.0",
-    "@masatomakino/release-helper": "^0.2.0",
     "@vitest/browser": "*",
     "@vitest/coverage-istanbul": "^3.0.2",
     "browser-sync": "^3.0.2",
-    "husky": "^9.0.10",
-    "lint-staged": "^16.1.0",
     "typedoc": "^0.28.0",
     "typescript": "^5.4.3",
     "webdriverio": "^9.0.1"
@@ -43,19 +40,16 @@
     "pixi.js": "^8.0.4"
   },
   "scripts": {
-    "prepare": "husky",
     "test": "vitest --run",
     "coverage": "vitest --run --coverage",
     "test:watch": "vitest",
-    "preversion": "npx @masatomakino/release-helper preversion",
-    "postversion": "npx @masatomakino/release-helper postversion",
-    "release": "npx @masatomakino/release-helper release",
+    "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
     "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
     "buildTS": "tsc",
     "watch:tsc": "tsc -W --incremental",
     "demo": "npx @masatomakino/gulptask-demo-page --compileModule es2020",
     "watch:demo": "npm run demo -- -W",
-    "server": "browser-sync ./docs/demo -w",
+    "server": "browser-sync ./docs/demo -w --no-open",
     "typedocs": "npx typedoc --out ./docs/api src/index.ts"
   },
   "bugs": {
@@ -65,8 +59,5 @@
   "directories": {
     "doc": "docs",
     "lib": "esm"
-  },
-  "lint-staged": {
-    "*.{js,ts,css,md}": "biome format --write --no-errors-on-unmatched"
   }
 }
