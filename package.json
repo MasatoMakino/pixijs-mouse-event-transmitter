@@ -46,6 +46,7 @@
     "lint": "biome check .",
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
     "start:dev": "pnpm run server & pnpm run watch:tsc",
+    "build": "pnpm run buildTS",
     "buildTS": "tsc",
     "watch:tsc": "tsc -W --incremental",
     "demo": "demo-showcase build --distDir ./docs/demo",
