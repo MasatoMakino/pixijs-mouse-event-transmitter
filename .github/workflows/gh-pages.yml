@@ -33,9 +33,6 @@ jobs:
       - name: Build
         run: pnpm run buildTS
 
-      - name: Generate API Pages
-        run: pnpm run typedocs
-
       - name: Generate Demo Pages
         run: pnpm run demo
 
