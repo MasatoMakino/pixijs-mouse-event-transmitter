@@ -1,0 +1,12 @@
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+# An earlier release of each package has provenance, and these versions have none.
+# Remove an entry when pnpm-lock.yaml no longer resolves its version.
+trustPolicyExclude:
+  - "@wdio/logger@9.18.0"
+  - "@wdio/repl@9.16.2"
+  - semver@6.3.1
+allowBuilds:
+  edgedriver: false
+  esbuild: false
+  geckodriver: false
