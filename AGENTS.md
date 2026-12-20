@@ -18,9 +18,8 @@ devcontainer exec --workspace-folder . pnpm run buildTS
 devcontainer exec --workspace-folder . pnpm test
 devcontainer exec --workspace-folder . pnpm exec biome ci .
 
-# Generate the demo page and the API document. The demo imports the output of buildTS
+# Generate the demo page. It imports the output of buildTS
 devcontainer exec --workspace-folder . pnpm run demo
-devcontainer exec --workspace-folder . pnpm run typedocs
 
 # Start the demo dev server on container port 3000. It imports the output of buildTS
 devcontainer exec --workspace-folder . pnpm run server

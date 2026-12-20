@@ -32,7 +32,6 @@
     "@masatomakino/fake-mouse-event": "^0.2.0",
     "@vitest/browser-webdriverio": "5.0.0",
     "@vitest/coverage-istanbul": "5.1.2",
-    "typedoc": "^0.28.0",
     "typescript": "^5.4.3",
     "vitest": "5.1.2",
     "webdriverio": "^10.2.0"
@@ -50,8 +49,7 @@
     "buildTS": "tsc",
     "watch:tsc": "tsc -W --incremental",
     "demo": "demo-showcase build --distDir ./docs/demo",
-    "server": "demo-showcase dev --host 0.0.0.0 --port 3000",
-    "typedocs": "typedoc --out ./docs/api src/index.ts"
+    "server": "demo-showcase dev --host 0.0.0.0 --port 3000"
   },
   "bugs": {
     "url": "https://github.com/MasatoMakino/pixijs-mouse-event-transmitter/issues"
