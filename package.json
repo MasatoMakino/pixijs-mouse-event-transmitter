@@ -1,6 +1,6 @@
 {
   "name": "@masatomakino/pixijs-mouse-event-transmitter",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Transmit mouse events from pixi.js stage to other canvas.",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
