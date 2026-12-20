@@ -30,12 +30,12 @@
     "@biomejs/biome": "2.4.6",
     "@masatomakino/fake-mouse-event": "^0.2.0",
     "@masatomakino/gulptask-demo-page": "^0.10.0",
-    "@vitest/browser": "*",
-    "@vitest/coverage-istanbul": "^3.0.2",
+    "@vitest/browser-webdriverio": "5.0.0",
+    "@vitest/coverage-istanbul": "5.1.2",
     "browser-sync": "^3.0.2",
     "typedoc": "^0.28.0",
     "typescript": "^5.4.3",
-    "vitest": "3.2.4",
+    "vitest": "5.1.2",
     "webdriverio": "^9.0.1"
   },
   "peerDependencies": {
