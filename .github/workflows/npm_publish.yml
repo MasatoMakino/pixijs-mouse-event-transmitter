@@ -67,7 +67,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: pnpm run buildTS
+        run: pnpm run build
 
       - name: Pack
         run: pnpm pack
