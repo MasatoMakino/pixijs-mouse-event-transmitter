@@ -5,8 +5,6 @@ trustPolicy: no-downgrade
 trustPolicyExclude:
   - "@wdio/logger@9.18.0"
   - "@wdio/repl@9.16.2"
-  - semver@6.3.1
 allowBuilds:
   edgedriver: false
-  esbuild: false
   geckodriver: false
