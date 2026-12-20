@@ -4,26 +4,26 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Commands
 
-Run npm and the project scripts in the DevContainer. Run git on the host.
+Run pnpm and the project scripts in the DevContainer. Run git on the host.
 
 ```bash
 # Start the container
 devcontainer up --workspace-folder .
 
 # Install the dependencies from the lockfile
-devcontainer exec --workspace-folder . npm ci
+devcontainer exec --workspace-folder . pnpm install --frozen-lockfile
 
 # Build, test, and lint
-devcontainer exec --workspace-folder . npm run buildTS
-devcontainer exec --workspace-folder . npm test
-devcontainer exec --workspace-folder . npx biome ci .
+devcontainer exec --workspace-folder . pnpm run buildTS
+devcontainer exec --workspace-folder . pnpm test
+devcontainer exec --workspace-folder . pnpm exec biome ci .
 
 # Generate the demo page and the API document. The demo imports the output of buildTS
-devcontainer exec --workspace-folder . npm run demo
-devcontainer exec --workspace-folder . npm run typedocs
+devcontainer exec --workspace-folder . pnpm run demo
+devcontainer exec --workspace-folder . pnpm run typedocs
 
 # Serve docs/demo on container port 3000
-devcontainer exec --workspace-folder . npm run server
+devcontainer exec --workspace-folder . pnpm run server
 ```
 
 `docker port <container> 3000` prints the host port of the demo server.
