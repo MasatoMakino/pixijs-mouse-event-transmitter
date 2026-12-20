@@ -28,11 +28,10 @@
   "license": "MIT",
   "devDependencies": {
     "@biomejs/biome": "2.4.6",
+    "@masatomakino/demo-showcase": "^0.1.4",
     "@masatomakino/fake-mouse-event": "^0.2.0",
-    "@masatomakino/gulptask-demo-page": "^0.10.0",
     "@vitest/browser-webdriverio": "5.0.0",
     "@vitest/coverage-istanbul": "5.1.2",
-    "browser-sync": "^3.0.2",
     "typedoc": "^0.28.0",
     "typescript": "^5.4.3",
     "vitest": "5.1.2",
@@ -47,12 +46,11 @@
     "test:watch": "vitest",
     "lint": "biome check .",
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
-    "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
+    "start:dev": "pnpm run server & pnpm run watch:tsc",
     "buildTS": "tsc",
     "watch:tsc": "tsc -W --incremental",
-    "demo": "gulptask-demo-page --compileModule es2020",
-    "watch:demo": "pnpm run demo -W",
-    "server": "browser-sync ./docs/demo -w --no-open",
+    "demo": "demo-showcase build --distDir ./docs/demo",
+    "server": "demo-showcase dev --host 0.0.0.0 --port 3000",
     "typedocs": "typedoc --out ./docs/api src/index.ts"
   },
   "bugs": {

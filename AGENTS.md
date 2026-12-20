@@ -22,7 +22,7 @@ devcontainer exec --workspace-folder . pnpm exec biome ci .
 devcontainer exec --workspace-folder . pnpm run demo
 devcontainer exec --workspace-folder . pnpm run typedocs
 
-# Serve docs/demo on container port 3000
+# Start the demo dev server on container port 3000. It imports the output of buildTS
 devcontainer exec --workspace-folder . pnpm run server
 ```
 
